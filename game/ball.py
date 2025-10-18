@@ -18,12 +18,26 @@ class Ball:
         self.x += self.velocity_x
         self.y += self.velocity_y
 
-        if self.y <= 0 or self.y + self.height >= self.screen_height:
+    def check_wall_collision(self):
+        """Checks and handles top/bottom wall collisions."""
+        collided = False
+        if self.y <= 0:
+            self.y = 0  # Reposition to prevent sticking
             self.velocity_y *= -1
+            collided = True
+        elif self.y + self.height >= self.screen_height:
+            self.y = self.screen_height - self.height # Reposition
+            self.velocity_y *= -1
+            collided = True
+        return collided
 
-    def check_collision(self, player, ai):
+    def check_paddle_collision(self, player, ai):
+        """Checks and handles paddle collisions."""
+        collided = False
         if self.rect().colliderect(player.rect()) or self.rect().colliderect(ai.rect()):
             self.velocity_x *= -1
+            collided = True
+        return collided
 
     def reset(self):
         self.x = self.original_x

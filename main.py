@@ -27,6 +27,11 @@ def main():
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 running = False
+            
+            # --- Task 3: Handle ESCAPE key for graceful exit ---
+            if event.type == pygame.KEYDOWN and event.key == pygame.K_ESCAPE:
+                if engine.game_over:
+                    running = False
 
         engine.handle_input()
         engine.update()
