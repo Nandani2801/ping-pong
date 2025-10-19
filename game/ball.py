@@ -19,20 +19,20 @@ class Ball:
         self.y += self.velocity_y
 
     def check_wall_collision(self):
-        """Checks and handles top/bottom wall collisions."""
+        """Checks and handles top/bottom wall collisions, returns True if bounce occurs."""
         collided = False
         if self.y <= 0:
-            self.y = 0  # Reposition to prevent sticking
+            self.y = 0
             self.velocity_y *= -1
             collided = True
         elif self.y + self.height >= self.screen_height:
-            self.y = self.screen_height - self.height # Reposition
+            self.y = self.screen_height - self.height
             self.velocity_y *= -1
             collided = True
         return collided
 
     def check_paddle_collision(self, player, ai):
-        """Checks and handles paddle collisions."""
+        """Checks and handles paddle collisions, returns True if bounce occurs."""
         collided = False
         if self.rect().colliderect(player.rect()) or self.rect().colliderect(ai.rect()):
             self.velocity_x *= -1
